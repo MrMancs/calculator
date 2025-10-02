@@ -46,15 +46,20 @@ public class CalculatorController implements Initializable {
                         eredmeny = muveletek.multiply();
                         break;
                     case "/":
-                        eredmeny = muveletek.divide();
+                        if(muveletek.getNum2() != 0){
+                            eredmeny = muveletek.divide();
+                        }
                         break;
                 }
-                resultLabel.setText(String.valueOf(eredmeny));
+                if(muveletek.getNum2() == 0 && operator.equals("/")){
+                    resultLabel.setText("0-val nem lehet osztani");
+                } else {
+                    resultLabel.setText(String.valueOf(eredmeny));
+                }
+
             } catch (Exception e) {
                 resultLabel.setText("Valami hiba történt!");
             }
-
-
         }
     }
 
