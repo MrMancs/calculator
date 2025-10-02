@@ -12,28 +12,26 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class CalculatorController implements Initializable {
+    public static boolean isRunningTest = false;
+    public static double testNum1;
+    public static double testNum2;
+    public static String testOperator;
+
     public ChoiceBox<String> operationChoiceBox;
     public TextField firstTextField;
     public TextField secondTextField;
     public Label resultLabel;
 
-    @FXML
-    private Label welcomeText;
-
-    @FXML
-    protected void onHelloButtonClick() {
-
-    }
 
     public void handleCalculate(ActionEvent actionEvent) {
-        if(firstTextField.getText().isEmpty() || secondTextField.getText().isEmpty() || operationChoiceBox.getValue() == null){
+        if(!isRunningTest && (firstTextField.getText().isEmpty() || secondTextField.getText().isEmpty() || operationChoiceBox.getValue() == null)){
             resultLabel.setText("Tölts ki minden mezőt!");
         } else {
             try {
                 Calculator muveletek = new Calculator();
-                muveletek.setNum1(Double.parseDouble(firstTextField.getText()));
-                muveletek.setNum2(Double.parseDouble((secondTextField.getText())));
-                String operator = operationChoiceBox.getValue();
+                muveletek.setNum1(isRunningTest ? testNum1 : Double.parseDouble(firstTextField.getText()));
+                muveletek.setNum2(isRunningTest ? testNum2 : Double.parseDouble(secondTextField.getText()));
+                String operator = isRunningTest ? testOperator : operationChoiceBox.getValue();
                 double eredmeny = 0;
                 switch (operator){
                     case "+":
@@ -51,11 +49,8 @@ public class CalculatorController implements Initializable {
                         }
                         break;
                 }
-                if(muveletek.getNum2() == 0 && operator.equals("/")){
-                    resultLabel.setText("0-val nem lehet osztani");
-                } else {
-                    resultLabel.setText(String.valueOf(eredmeny));
-                }
+                if(!isRunningTest && muveletek.getNum2() == 0 && operator.equals("/"))resultLabel.setText("0-val nem lehet osztani");
+                else if (!isRunningTest) resultLabel.setText(String.valueOf(eredmeny));
 
             } catch (Exception e) {
                 resultLabel.setText("Valami hiba történt!");
