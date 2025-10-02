@@ -26,29 +26,35 @@ public class CalculatorController implements Initializable {
     }
 
     public void handleCalculate(ActionEvent actionEvent) {
-        if(firstTextField.getText().isEmpty() || secondTextField.getText().isEmpty() && operationChoiceBox.getValue() == null){
+        if(firstTextField.getText().isEmpty() || secondTextField.getText().isEmpty() || operationChoiceBox.getValue() == null){
             resultLabel.setText("Tölts ki minden mezőt!");
         } else {
-            Calculator muveletek = new Calculator();
-            muveletek.setNum1(Double.parseDouble(firstTextField.getText()));
-            muveletek.setNum2(Double.parseDouble((secondTextField.getText())));
-            String operator = operationChoiceBox.getValue();
-            double eredmeny = 0;
-            switch (operator){
-                case "+":
-                    eredmeny = muveletek.sum();
-                    break;
-                case "-":
-                    eredmeny = muveletek.subtract();
-                    break;
-                case "*":
-                    eredmeny = muveletek.multiply();
-                    break;
-                case "/":
-                    eredmeny = muveletek.divide();
-                    break;
+            try {
+                Calculator muveletek = new Calculator();
+                muveletek.setNum1(Double.parseDouble(firstTextField.getText()));
+                muveletek.setNum2(Double.parseDouble((secondTextField.getText())));
+                String operator = operationChoiceBox.getValue();
+                double eredmeny = 0;
+                switch (operator){
+                    case "+":
+                        eredmeny = muveletek.sum();
+                        break;
+                    case "-":
+                        eredmeny = muveletek.subtract();
+                        break;
+                    case "*":
+                        eredmeny = muveletek.multiply();
+                        break;
+                    case "/":
+                        eredmeny = muveletek.divide();
+                        break;
+                }
+                resultLabel.setText(String.valueOf(eredmeny));
+            } catch (Exception e) {
+                resultLabel.setText("Valami hiba történt!");
             }
-            resultLabel.setText(String.valueOf(eredmeny));
+
+
         }
     }
 
